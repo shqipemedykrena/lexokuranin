@@ -2083,4 +2083,7 @@ html[data-theme="night"] .prep-table thead th.prep-th-pitfall{color:#ff8f86;bord
 /* the blocks replace the contents box on narrow screens; the side contents stay from 900px */
 @media (max-width:899px){.nz-toc{display:none}}
 @media print{.nz-parts{display:none}}
+/* colourful pictures in the top left corner of each block (owner 27 Nov) */
+.nz-pkimg{width:3.5rem;height:3.5rem;display:block;object-fit:contain;margin:-.1rem 0 .15rem -.15rem}
+@media (max-width:560px){.nz-pkimg{width:2.75rem;height:2.75rem}}
 @media (min-width:641px){.kush-card[data-go="allah"]>strong:first-child{margin-top:2.95rem}}
