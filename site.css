@@ -2063,3 +2063,23 @@ html[data-theme="night"] .nz-tipico{color:#f0b432}
 .nz-tb-zuhr{background:#e2a93b}.nz-tb-asr{background:#d47a2e}.nz-tb-maghrib{background:#b6443f}.nz-tb-isha{background:#3e3a74}
 html[data-theme="night"] .prep-table tbody td:first-child,html[data-theme="night"] .prep-table thead th.prep-th-pitfall{background:#3d1a1c}
 html[data-theme="night"] .prep-table thead th.prep-th-pitfall{color:#ff8f86;border-bottom-color:#ff8f86}
+
+/* prayer page contents as blocks (owner 27 Nov): like the home intake cards; one part shown at a time */
+.nz-off{display:none!important}
+.nz-parts{margin:1.4rem 0 1.6rem}
+.nz-pkh{margin:0 0 .6rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+.nz-pkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:.7rem}
+.nz-pk{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;text-align:left;font:inherit;color:var(--ink);background:var(--paper-lift);border:2px solid var(--line);border-radius:1rem;padding:.9rem 1rem 1rem;cursor:pointer;transition:transform .12s,border-color .12s,background .12s}
+.nz-pk svg{width:2.2rem;height:2.2rem;color:var(--accent)}
+.nz-pk strong{font-size:1.02rem;line-height:1.25}
+.nz-pk span{font-size:.86rem;color:var(--ink-soft);line-height:1.4}
+.nz-pk:hover,.nz-pk:focus-visible{border-color:var(--accent);transform:translateY(-2px);outline:none}
+.nz-pk[aria-pressed="true"]{border-color:var(--accent-deep);background:var(--paper);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.nz-pk[aria-pressed="true"] strong{color:var(--accent-deep)}
+.nz-pkall{margin:.7rem 0 0}
+.nz-pkallb{font:inherit;font-size:.9rem;background:none;border:0;padding:.2rem 0;color:var(--accent-deep);text-decoration:underline;cursor:pointer}
+.nz-pkallb[aria-pressed="true"]{font-weight:700;text-decoration:none}
+@media (max-width:560px){.nz-pkgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.nz-pk{padding:.7rem .75rem .8rem}.nz-pk svg{width:1.8rem;height:1.8rem}.nz-pk strong{font-size:.95rem}.nz-pk span{font-size:.8rem}}
+/* the blocks replace the contents box on narrow screens; the side contents stay from 900px */
+@media (max-width:899px){.nz-toc{display:none}}
+@media print{.nz-parts{display:none}}
