@@ -25,6 +25,13 @@
     var pg = el("p", "zn-src", L.where.replace("{c}", d.ch).replace("{p}", d.pg));
     if(book){ var sp = el("sup", "fn"); var a2 = el("a", null, book.id.replace("fn-", "")); a2.href = "#" + book.id; a2.setAttribute("aria-label", L.src.replace(":", "") + " " + a2.textContent); sp.appendChild(a2); pg.appendChild(sp); }
     det.appendChild(pg);
+    /* "think about it" example to the right of the explanation (owner, 28 Nov; data from build/zoti_reflect.py) */
+    var RF = window.ZREFLECT, rt = RF && RF.r && RF.r[String(i)];
+    if(rt){
+      var main = el("div", "zn-dmain"); while(det.firstChild) main.appendChild(det.firstChild);
+      var as = el("aside", "zn-ref"); as.appendChild(el("p", "zn-refk", RF.label)); as.appendChild(el("p", null, rt));
+      det.appendChild(main); det.appendChild(as); det.classList.add("zn-has-ref");
+    }
     var w = el("div", "zn-item"); w.appendChild(b); w.appendChild(det); w.dataset.k = norm(d.n + " " + (d.k || "") + " " + d.m);
     b.addEventListener("click", function(){ var o = det.hidden; det.hidden = !o; b.setAttribute("aria-expanded", String(o)); w.classList.toggle("open", o); });
     grid.appendChild(w);

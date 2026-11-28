@@ -1082,6 +1082,11 @@ ol.prep-need>li::before{content:counter(need);position:absolute;left:0;top:.08re
 .zn-src a{color:inherit}
 .zn-ben{margin-top:2rem;max-width:48rem}
 .zn-srch{font-size:1.2rem;margin-top:2rem}
+.zn-det.zn-has-ref{display:grid;grid-template-columns:minmax(0,40rem) minmax(13rem,22rem);gap:.8rem 1.6rem;align-items:start}
+.zn-ref{background:var(--paper-lift);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:.5rem;padding:.6rem .9rem;margin:.25rem 0}
+.zn-ref p{margin:0}
+.zn-ref .zn-refk{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:.3rem}
+@media(max-width:760px){.zn-det.zn-has-ref{grid-template-columns:1fr}}
 @media(max-width:520px){.zn-det{padding-left:1rem}}
 .tl-src{font-size:.74rem;color:var(--ink-soft);margin:.3rem 0 0}
 .tl-src a,.tl-srcl{color:inherit;font-size:.78rem}
