@@ -29,7 +29,9 @@
     var RF = window.ZREFLECT, rt = RF && RF.r && RF.r[String(i)];
     if(rt){
       var main = el("div", "zn-dmain"); while(det.firstChild) main.appendChild(det.firstChild);
-      var as = el("aside", "zn-ref"); as.appendChild(el("p", "zn-refk", RF.label)); as.appendChild(el("p", null, rt));
+      var as = el("aside", "zn-ref");
+      if(RF.img){ var im = el("img", "zn-refimg"); im.src = RF.img + "160.webp"; im.srcset = RF.img + "96.webp 96w, " + RF.img + "160.webp 160w, " + RF.img + "240.webp 240w"; im.sizes = "80px"; im.width = 80; im.height = 80; im.alt = ""; im.loading = "lazy"; as.appendChild(im); }
+      as.appendChild(el("p", "zn-refk", RF.label)); as.appendChild(el("p", null, rt));
       det.appendChild(main); det.appendChild(as); det.classList.add("zn-has-ref");
     }
     var w = el("div", "zn-item"); w.appendChild(b); w.appendChild(det); w.dataset.k = norm(d.n + " " + (d.k || "") + " " + d.m);
