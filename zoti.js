@@ -29,7 +29,7 @@
     var RA = window.ZREFLECT, au = RA && RA.au && RA.au[String(i)];
     if(au){
       var pb = el("button", "zn-play"); pb.type = "button"; pb.dataset.src = au;
-      pb.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="zp-i" d="M8 5v14l11-7z" fill="currentColor"/></svg><span></span>';
+      pb.innerHTML = '<svg class="zp-hp" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="13" width="4" height="7" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="7" rx="1.5" fill="currentColor"/></svg><span></span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="zp-i" d="M8 5v14l11-7z" fill="currentColor"/></svg>';
       pb.querySelector("span").textContent = RA.listen[0];
       pb.addEventListener("click", function(){ zPlay(pb); });
       det.insertBefore(pb, det.firstChild);
