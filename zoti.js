@@ -28,11 +28,20 @@
     /* read aloud (owner, 29 Nov): one button at the top of the opened Name, plays the explanation and the box */
     var RA = window.ZREFLECT, au = RA && RA.au && RA.au[String(i)];
     if(au){
-      var pb = el("button", "zn-play"); pb.type = "button"; pb.dataset.src = au;
+      var bar = el("div", "zn-playbar");
+      var pb = el("button", "zn-play"); pb.type = "button"; pb.dataset.f = au.f || au.m; pb.dataset.m = au.m || au.f;
       pb.innerHTML = '<svg class="zp-hp" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="13" width="4" height="7" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="7" rx="1.5" fill="currentColor"/></svg><span></span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="zp-i" d="M8 5v14l11-7z" fill="currentColor"/></svg>';
       pb.querySelector("span").textContent = RA.listen[0];
       pb.addEventListener("click", function(){ zPlay(pb); });
-      det.insertBefore(pb, det.firstChild);
+      bar.appendChild(pb);
+      /* owner 29 Nov: choose the woman's or the man's voice (remembered on this device) */
+      if(au.f && au.m && RA.voice){
+        var vg = el("div", "zn-voice"); vg.setAttribute("role", "group"); vg.setAttribute("aria-label", RA.voice[2]);
+        ["f", "m"].forEach(function(g, k){ var vb = el("button", "zn-vb", RA.voice[k]); vb.type = "button"; vb.dataset.g = g;
+          vb.setAttribute("aria-pressed", String(zVoice() === g)); vb.addEventListener("click", function(){ zSetVoice(g); }); vg.appendChild(vb); });
+        bar.appendChild(vg);
+      }
+      det.insertBefore(bar, det.firstChild);
     }
     /* "think about it" example to the right of the explanation (owner, 28 Nov; data from build/zoti_reflect.py) */
     var RF = window.ZREFLECT, rt = RF && RF.r && RF.r[String(i)], pn = ("00" + (i + 1)).slice(-3);
@@ -70,11 +79,17 @@
   }
   if(location.hash && /^#zn-\d+$/.test(location.hash)){ var hd = document.querySelector(location.hash + " + .zn-det"); if(hd) zPic(hd); }
   var zA = null, zB = null;
+  /* review copy: files may live in the artifact's asset store (img/zoti/assets.json maps a path to it) */
+  function zSrc(p){ var k = p.replace(/^(\.\.\/)+/, "").replace(/\?.*$/, ""); return (zMap && zMap[k]) || p; }
+  function zVoice(){ try{ return localStorage.getItem("ikreVoice") === "m" ? "m" : "f"; }catch(e){ return "f"; } }
+  function zSetVoice(g){ try{ localStorage.setItem("ikreVoice", g); }catch(e){}
+    document.querySelectorAll(".zn-vb").forEach(function(x){ x.setAttribute("aria-pressed", String(x.dataset.g === g)); });
+    if(zA && !zA.paused && zB){ var b = zB; zA.pause(); zSet(b, false); zPlay(b); } }
   function zSet(b, on){ b.classList.toggle("on", on); b.querySelector("span").textContent = window.ZREFLECT.listen[on ? 1 : 0];
     b.querySelector(".zp-i").setAttribute("d", on ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5v14l11-7z"); }
   function zPlay(b){
     if(zB === b && zA && !zA.paused){ zA.pause(); zSet(b, false); return; }
-    if(zB !== b){ if(zA){ zA.pause(); } if(zB) zSet(zB, false); zA = new Audio(b.dataset.src); zB = b; zA.addEventListener("ended", function(){ zSet(b, false); }); }
+    if(zB !== b || zA.dataset_g !== zVoice()){ if(zA){ zA.pause(); } if(zB) zSet(zB, false); zA = new Audio(zSrc(b.dataset[zVoice()])); zA.dataset_g = zVoice(); zB = b; zA.addEventListener("ended", function(){ zSet(b, false); }); }
     zA.play(); zSet(b, true);
   }
   function filter(){
