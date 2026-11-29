@@ -35,19 +35,35 @@
       det.insertBefore(pb, det.firstChild);
     }
     /* "think about it" example to the right of the explanation (owner, 28 Nov; data from build/zoti_reflect.py) */
-    var RF = window.ZREFLECT, rt = RF && RF.r && RF.r[String(i)];
-    if(rt){
+    var RF = window.ZREFLECT, rt = RF && RF.r && RF.r[String(i)], pn = ("00" + (i + 1)).slice(-3);
+    if(RF && (rt || RF.pic)){
       var main = el("div", "zn-dmain"); while(det.firstChild) main.appendChild(det.firstChild);
-      var as = el("aside", "zn-ref");
-      if(RF.img){ var im = el("img", "zn-refimg"); im.src = RF.img + "160.webp"; im.srcset = RF.img + "96.webp 96w, " + RF.img + "160.webp 160w, " + RF.img + "240.webp 240w"; im.sizes = "80px"; im.width = 80; im.height = 80; im.alt = ""; im.loading = "lazy"; as.appendChild(im); }
-      as.appendChild(el("p", "zn-refk", RF.label));
-      var tp = el("p"); rt.split(/\[\[|\]\]/).forEach(function(t, k){ if(t) tp.appendChild(k % 2 ? el("strong", "zn-refq", t) : document.createTextNode(t)); }); as.appendChild(tp);
+      var as = el("aside", "zn-ref" + (rt ? "" : " zn-ref-pic"));
+      /* one picture per Name, only lifeless things (owner, 29 Nov); the src is set when the Name is opened */
+      if(RF.pic){ var im = el("img", "zn-refpic"); im.dataset.n = pn; im.width = 960; im.height = 640; im.alt = ""; im.decoding = "async"; as.appendChild(im); }
+      if(rt){
+        as.appendChild(el("p", "zn-refk", RF.label));
+        var tp = el("p"); rt.split(/\[\[|\]\]/).forEach(function(t, k){ if(t) tp.appendChild(k % 2 ? el("strong", "zn-refq", t) : document.createTextNode(t)); }); as.appendChild(tp);
+      }
       det.appendChild(main); det.appendChild(as); det.classList.add("zn-has-ref");
     }
     var w = el("div", "zn-item"); w.appendChild(b); w.appendChild(det); w.dataset.k = norm(d.n + " " + (d.k || "") + " " + d.m);
-    b.addEventListener("click", function(){ var o = det.hidden; det.hidden = !o; b.setAttribute("aria-expanded", String(o)); w.classList.toggle("open", o); });
+    b.addEventListener("click", function(){ var o = det.hidden; if(o) zPic(det); det.hidden = !o; b.setAttribute("aria-expanded", String(o)); w.classList.toggle("open", o); });
     grid.appendChild(w);
   });
+  /* pictures: on the review copy (claude.ai) the files live in the artifact's asset store, listed in img/zoti/assets.json;
+     on the real site that file does not exist and the normal img/zoti/emri-NNN.webp is used */
+  var zMap = null, zWait = [];
+  if(window.ZREFLECT && window.ZREFLECT.pic){
+    fetch(window.ZREFLECT.pic.replace(/emri-$/, "assets.json")).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
+      .then(function(m){ zMap = m || {}; zWait.forEach(zPic); zWait = []; });
+  }
+  function zPic(det){
+    var im = det.querySelector("img.zn-refpic"); if(!im || im.getAttribute("src")) return;
+    if(zMap === null){ zWait.push(det); setTimeout(function(){ if(zMap === null){ zMap = {}; zWait.forEach(zPic); zWait = []; } }, 1500); return; }
+    im.src = zMap[im.dataset.n] || (window.ZREFLECT.pic + im.dataset.n + ".webp");
+  }
+  if(location.hash && /^#zn-\d+$/.test(location.hash)){ var hd = document.querySelector(location.hash + " + .zn-det"); if(hd) zPic(hd); }
   var zA = null, zB = null;
   function zSet(b, on){ b.classList.toggle("on", on); b.querySelector("span").textContent = window.ZREFLECT.listen[on ? 1 : 0];
     b.querySelector(".zp-i").setAttribute("d", on ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5v14l11-7z"); }
