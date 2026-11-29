@@ -25,6 +25,15 @@
     var pg = el("p", "zn-src", L.where.replace("{c}", d.ch).replace("{p}", d.pg));
     if(book){ var sp = el("sup", "fn"); var a2 = el("a", null, book.id.replace("fn-", "")); a2.href = "#" + book.id; a2.setAttribute("aria-label", L.src.replace(":", "") + " " + a2.textContent); sp.appendChild(a2); pg.appendChild(sp); }
     det.appendChild(pg);
+    /* read aloud (owner, 29 Nov): one button at the top of the opened Name, plays the explanation and the box */
+    var RA = window.ZREFLECT, au = RA && RA.au && RA.au[String(i)];
+    if(au){
+      var pb = el("button", "zn-play"); pb.type = "button"; pb.dataset.src = au;
+      pb.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="zp-i" d="M8 5v14l11-7z" fill="currentColor"/></svg><span></span>';
+      pb.querySelector("span").textContent = RA.listen[0];
+      pb.addEventListener("click", function(){ zPlay(pb); });
+      det.insertBefore(pb, det.firstChild);
+    }
     /* "think about it" example to the right of the explanation (owner, 28 Nov; data from build/zoti_reflect.py) */
     var RF = window.ZREFLECT, rt = RF && RF.r && RF.r[String(i)];
     if(rt){
@@ -39,6 +48,14 @@
     b.addEventListener("click", function(){ var o = det.hidden; det.hidden = !o; b.setAttribute("aria-expanded", String(o)); w.classList.toggle("open", o); });
     grid.appendChild(w);
   });
+  var zA = null, zB = null;
+  function zSet(b, on){ b.classList.toggle("on", on); b.querySelector("span").textContent = window.ZREFLECT.listen[on ? 1 : 0];
+    b.querySelector(".zp-i").setAttribute("d", on ? "M7 5h4v14H7zM13 5h4v14h-4z" : "M8 5v14l11-7z"); }
+  function zPlay(b){
+    if(zB === b && zA && !zA.paused){ zA.pause(); zSet(b, false); return; }
+    if(zB !== b){ if(zA){ zA.pause(); } if(zB) zSet(zB, false); zA = new Audio(b.dataset.src); zB = b; zA.addEventListener("ended", function(){ zSet(b, false); }); }
+    zA.play(); zSet(b, true);
+  }
   function filter(){
     var k = norm(q.value || ""), n = 0;
     grid.querySelectorAll(".zn-item").forEach(function(w){ var on = !k || w.dataset.k.indexOf(k) > -1; w.hidden = !on; if(on) n++; });

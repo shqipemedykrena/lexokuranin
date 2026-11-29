@@ -1086,6 +1086,9 @@ ol.prep-need>li::before{content:counter(need);position:absolute;left:0;top:.08re
 .zn-ref{background:var(--paper-lift);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:.5rem;padding:.6rem .9rem;margin:.25rem 0}
 .zn-ref p{margin:0}
 .zn-ref .zn-refk{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:.3rem}
+.zn-play{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:.4rem;font:inherit;font-size:.9rem;font-weight:600;padding:.35rem .85rem .35rem .65rem;border-radius:999px;border:1px solid var(--accent);background:var(--paper-lift);color:var(--accent-deep);cursor:pointer;margin:.1rem 0 .3rem}
+.zn-play:hover,.zn-play.on{background:var(--accent);color:var(--on-accent,#fff)}
+.zn-play:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .zn-ref::after{content:"";display:block;clear:both}
 .zn-refimg{float:left;width:5rem;height:5rem;margin:0 .75rem .2rem -.2rem;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
 @media(max-width:760px){.zn-det.zn-has-ref{grid-template-columns:1fr}}
