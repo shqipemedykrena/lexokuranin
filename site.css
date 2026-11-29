@@ -2141,3 +2141,5 @@ html[data-theme="night"] .prep-table thead th.prep-th-pitfall{color:#ff8f86;bord
 .au-src{margin:0;font-size:.78rem;color:var(--ink-soft)}.au-src a{color:inherit}
 .au-close{position:absolute;top:.6rem;right:.7rem;width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--line);background:var(--paper-lift);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
 @media (max-width:480px){.au-bio dl{grid-template-columns:1fr;gap:.1rem}.au-bio dd{margin-bottom:.5rem}}
+.zn-why ul{margin:.2rem 0 0;padding-left:1.1rem}.zn-why li{margin:.2rem 0}
+@media (min-width:760px){.zn-intro{grid-template-columns:repeat(2,minmax(0,1fr))}}
