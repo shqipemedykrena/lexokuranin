@@ -51,6 +51,9 @@
   </div>
 </section>
 
+
+<section class="ms-parts-sec"><div class="wrap"><div class="nz-parts" id="msParts" role="group" aria-label="Choose a part"><p class="nz-pkh">Choose a part</p><div class="nz-pkgrid"><button type="button" class="nz-pk" data-part="pergatitja" aria-pressed="false" aria-controls="pergatitja"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="7" width="26" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 17l3 3 6-6M17 29l3 3 6-6M30 18h3M30 30h3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Before you start</strong><span>Intention, tools and common mistakes</span></button><button type="button" class="nz-pk" data-part="fillo" aria-pressed="false" aria-controls="fillo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38c6 0 6-8 12-8s6 8 12 8 6-8 8-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="38" r="2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 10v14M36 10h8l-3 3.5 3 3.5h-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Where to start</strong><span>The path in three steps: alphabet, tajweed, reading</span></button><button type="button" class="nz-pk" data-part="alfabeti" aria-pressed="false" aria-controls="alfabeti"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 19v3c0 5 4 7 10 7s10-2 10-7v-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="34" r="1.8" fill="currentColor"/></svg><strong>The Arabic alphabet</strong><span>Letters, sounds, forms, joining and the test</span></button><button type="button" class="nz-pk" data-part="texhvid" aria-pressed="false" aria-controls="texhvid"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 30c4-8 8-8 12 0s8 8 12 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 18h10M28 18h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>What is tajweed?</strong><span>The rules of correct recitation, in colour</span></button><button type="button" class="nz-pk" data-part="kurani" aria-pressed="false" aria-controls="kurani"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13c-5-3-11-3-15-1v26c4-2 10-2 15 1 5-3 11-3 15-1V12c-4-2-10-2-15 1z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 13v26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Read the Quran</strong><span>Read al-Fatihah and the short surahs yourself</span></button></div><p class="nz-pkall"><button type="button" class="nz-pkallb" id="msPartsAll" aria-pressed="true">Show the whole page</button></p></div></div></section><!--/msParts-->
+
 <section id="pergatitja">
   <div class="wrap">
     <h2>Before you start</h2>
@@ -2623,6 +2626,22 @@ window.addEventListener("hashchange", ()=>{ const id = surahFromHash(); if(id) s
 </script>
 <script src="progress.js"></script>
 <script src="../site.js"></script>
+<script>(function(){
+/* page parts as blocks (owner 29 Nov): one part at a time */
+var g=document.getElementById("msParts");if(!g)return;var bs=g.querySelectorAll("[data-part]"),allB=document.getElementById("msPartsAll");
+var KS=[].map.call(bs,function(b){return b.dataset.part;});
+function sec(k){var s=document.getElementById(k);if(!s)return[];var a=[s];if(k==="kurani"){var n=s.nextElementSibling;if(n&&n.classList.contains("spot"))a.push(n);}return a;}
+function show(k){KS.forEach(function(x){sec(x).forEach(function(s){s.classList.toggle("nz-off",!!k&&x!==k);});});
+ bs.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.part===k));});allB.setAttribute("aria-pressed",String(!k));g.dataset.on=k||"";}
+function partOf(el){for(var i=0;i<KS.length;i++){var L=sec(KS[i]);for(var j=0;j<L.length;j++){if(L[j]===el||L[j].contains(el))return KS[i];}}return null;}
+function top(el){var y=el.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo({top:y,behavior:"smooth"});}
+bs.forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.part;show(k);var s=sec(k)[0];if(s)top(s);try{history.replaceState(null,"","#"+k);}catch(e){}});});
+allB.addEventListener("click",function(){show(null);try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}});
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(!a||a.closest("#msParts"))return;
+ var el=document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));if(!el)return;var k=partOf(el);if(k&&g.dataset.on&&g.dataset.on!==k)show(k);},true);
+window.addEventListener("hashchange",function(){var el=document.getElementById(location.hash.slice(1));if(!el)return;var k=partOf(el);if(k&&g.dataset.on&&g.dataset.on!==k){show(k);el.scrollIntoView();}});
+var h=location.hash.slice(1),he=h&&document.getElementById(h),hk=he&&partOf(he);show(hk||KS[0]);   /* like the prayer page: the first part opens */if(hk)setTimeout(function(){he.scrollIntoView();},50);
+})();</script>
 <script>
 (function(){
   var sec = document.querySelector("#alfabeti"); if(!sec) return;

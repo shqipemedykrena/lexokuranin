@@ -2126,3 +2126,5 @@ html[data-theme="night"] .prep-table thead th.prep-th-pitfall{color:#ff8f86;bord
 @keyframes kaGlow{0%,100%{box-shadow:0 0 16px 3px rgba(240,195,70,.55),0 0 0 1.5px rgba(232,186,64,.75),inset 0 0 18px rgba(240,195,70,.18)}50%{box-shadow:0 0 36px 10px rgba(255,208,85,.80),0 0 0 2px rgba(255,214,110,1),inset 0 0 30px rgba(255,208,85,.32)}}
 @keyframes kaFlick{0%,55%{opacity:0;background-position:0 0,120% 0}58%{opacity:.75}60%{opacity:.15}62%{opacity:.6}66%{opacity:0;background-position:0 0,-20% 0}84%{opacity:0}86%{opacity:.45}89%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.kush-card[data-go="allah"]{animation:none;box-shadow:0 0 16px 3px rgba(232,190,80,.38),0 0 0 1px rgba(232,190,80,.55)}.kush-card[data-go="allah"]::after{animation:none}}
+.ms-parts-sec{padding:0}.ms-parts-sec .nz-parts{margin:.4rem 0 .6rem}
+@media (min-width:1100px){.ms-parts-sec .nz-pkgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
