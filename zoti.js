@@ -45,7 +45,10 @@
       var bg = el("p", "zn-refk"); bg.appendChild(el("span", null, RF.label)); if(RF.refl) bg.appendChild(el("small", null, RF.refl)); hd.appendChild(bg);
       as.appendChild(hd);
       if(rt){
-        var tp = el("p"); rt.split(/\[\[|\]\]/).forEach(function(t, k){ if(t) tp.appendChild(k % 2 ? el("strong", "zn-refq", t) : document.createTextNode(t)); }); as.appendChild(tp);
+        var tp = el("p"); rt.split(/\[\[|\]\]/).forEach(function(t, k){ if(!t) return;
+          /* owner 29 Nov: each question on its own line */
+          if(k % 2) t.split(/(?<=\?)\s+/).forEach(function(q){ if(q.trim()) tp.appendChild(el("strong", "zn-refq", q.trim())); });
+          else if(t.trim()) tp.appendChild(document.createTextNode(t)); }); as.appendChild(tp);
       }
       det.appendChild(main); det.appendChild(as); det.classList.add("zn-has-ref");
     }

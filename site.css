@@ -1096,6 +1096,7 @@ html[data-theme="night"] .zn-ref{--rf-bg:rgba(111,107,216,.16);--rf-line:#8F8BEA
 .zn-ref .zn-refk{position:absolute;left:.6rem;top:.6rem;margin:0;display:flex;align-items:baseline;gap:.45rem;padding:.3rem .7rem;border-radius:999px;background:rgba(28,24,80,.78);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 1px 6px rgba(0,0,0,.25)}
 .zn-ref .zn-refk small{font-size:.68rem;font-weight:600;letter-spacing:.04em;opacity:.85;text-transform:none}
 .zn-ref .zn-refq{color:var(--rf-ink)}
+.zn-ref .zn-refq{display:block;margin:.45rem 0 .1rem}
 .zn-ref-pic{padding-bottom:0}.zn-ref-pic .zn-refhead{margin-bottom:0}
 .zn-ref::after{content:"";display:block;clear:both}
 @media(max-width:760px){.zn-det.zn-has-ref{grid-template-columns:1fr}}
