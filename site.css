@@ -2151,3 +2151,5 @@ html[data-theme="night"] .prep-table thead th.prep-th-pitfall{color:#ff8f86;bord
 .zn-dyk .zn-dyk-k{font-weight:700;color:var(--accent-deep);margin-bottom:.25rem}
 @media (min-width:760px){.zn-why{grid-column:1/-1}}
 .zn-ex{display:block;color:var(--ink-soft);font-size:.92em;margin-top:.1rem}
+.zn-checks li{margin:.25rem 0;line-height:1.45}
+@media (min-width:760px){.zn-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem 1.6rem}.zn-checks li{margin:.2rem 0}}
