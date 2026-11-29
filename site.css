@@ -1083,15 +1083,20 @@ ol.prep-need>li::before{content:counter(need);position:absolute;left:0;top:.08re
 .zn-ben{margin-top:2rem;max-width:48rem}
 .zn-srch{font-size:1.2rem;margin-top:2rem}
 .zn-det.zn-has-ref{display:grid;grid-template-columns:minmax(0,40rem) minmax(13rem,22rem);gap:.8rem 1.6rem;align-items:start}
-.zn-ref{background:var(--paper-lift);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:.5rem;padding:.6rem .9rem;margin:.25rem 0}
 .zn-ref p{margin:0}
-.zn-ref .zn-refk{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:.3rem}
 .zn-play{display:inline-flex;align-items:center;gap:.5rem;font:inherit;font-size:.92rem;font-weight:700;padding:.45rem .95rem .45rem .8rem;border-radius:999px;border:0;background:#1F6F5C;color:#fff;cursor:pointer;margin:.1rem 0 .5rem;box-shadow:0 2px 6px rgba(31,111,92,.3)}
 .zn-play:hover{background:#185848}
 .zn-play.on{background:#B23A2E;box-shadow:0 2px 6px rgba(178,58,46,.3)}
 .zn-play:focus-visible{outline:2px solid #1F6F5C;outline-offset:3px}
-.zn-refpic{display:block;width:calc(100% + 1.8rem);max-width:none;height:auto;aspect-ratio:3/2;object-fit:cover;margin:-.6rem -.9rem .7rem;border-radius:.5rem .5rem 0 0;background:var(--line)}
-.zn-ref-pic .zn-refpic{margin-bottom:-.6rem;border-radius:.5rem}
+.zn-ref{--rf-bg:#EEF0FB;--rf-line:#6F6BD8;--rf-ink:#2B2870;background:var(--rf-bg);border:1px solid var(--rf-line);border-radius:.6rem;padding:0 .95rem .8rem;margin:.25rem 0;overflow:hidden}
+html[data-theme="night"] .zn-ref{--rf-bg:rgba(111,107,216,.16);--rf-line:#8F8BEA;--rf-ink:#D9D7FF}
+.zn-ref>p{color:var(--ink)}
+.zn-refhead{position:relative;margin:0 -.95rem .75rem}
+.zn-refpic{display:block;width:100%;max-width:none;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--line)}
+.zn-ref .zn-refk{position:absolute;left:.6rem;top:.6rem;margin:0;display:flex;align-items:baseline;gap:.45rem;padding:.3rem .7rem;border-radius:999px;background:rgba(28,24,80,.78);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.zn-ref .zn-refk small{font-size:.68rem;font-weight:600;letter-spacing:.04em;opacity:.85;text-transform:none}
+.zn-ref .zn-refq{color:var(--rf-ink)}
+.zn-ref-pic{padding-bottom:0}.zn-ref-pic .zn-refhead{margin-bottom:0}
 .zn-ref::after{content:"";display:block;clear:both}
 @media(max-width:760px){.zn-det.zn-has-ref{grid-template-columns:1fr}}
 @media(max-width:520px){.zn-det{padding-left:1rem}}

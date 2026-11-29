@@ -40,9 +40,11 @@
       var main = el("div", "zn-dmain"); while(det.firstChild) main.appendChild(det.firstChild);
       var as = el("aside", "zn-ref" + (rt ? "" : " zn-ref-pic"));
       /* one picture per Name, only lifeless things (owner, 29 Nov); the src is set when the Name is opened */
-      if(RF.pic){ var im = el("img", "zn-refpic"); im.dataset.n = pn; im.width = 960; im.height = 640; im.alt = ""; im.decoding = "async"; as.appendChild(im); }
+      var hd = el("div", "zn-refhead");
+      if(RF.pic){ var im = el("img", "zn-refpic"); im.dataset.n = pn; im.width = 960; im.height = 640; im.alt = ""; im.decoding = "async"; hd.appendChild(im); }
+      var bg = el("p", "zn-refk"); bg.appendChild(el("span", null, RF.label)); if(RF.refl) bg.appendChild(el("small", null, RF.refl)); hd.appendChild(bg);
+      as.appendChild(hd);
       if(rt){
-        as.appendChild(el("p", "zn-refk", RF.label));
         var tp = el("p"); rt.split(/\[\[|\]\]/).forEach(function(t, k){ if(t) tp.appendChild(k % 2 ? el("strong", "zn-refq", t) : document.createTextNode(t)); }); as.appendChild(tp);
       }
       det.appendChild(main); det.appendChild(as); det.classList.add("zn-has-ref");
