@@ -2143,3 +2143,6 @@ html[data-theme="night"] .prep-table thead th.prep-th-pitfall{color:#ff8f86;bord
 @media (max-width:480px){.au-bio dl{grid-template-columns:1fr;gap:.1rem}.au-bio dd{margin-bottom:.5rem}}
 .zn-why ul{margin:.2rem 0 0;padding-left:1.1rem}.zn-why li{margin:.2rem 0}
 @media (min-width:760px){.zn-intro{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zn-checks{list-style:none;padding-left:0!important}
+.zn-checks li{position:relative;padding-left:1.9rem;margin:.45rem 0}
+.zn-checks li::before{content:"";position:absolute;left:0;top:.15rem;width:1.25rem;height:1.25rem;border-radius:50%;background:#1F8A5B url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M5 10.5l3.2 3.2L15 7%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/100% no-repeat}
