@@ -2297,5 +2297,12 @@ html.qb-open{overflow:hidden}
 .jm-today::before{display:none}
 .jm-tx{max-width:none;padding:1rem 1.1rem 1.15rem;background:#F6EACE}
 .jm-tx strong{font-size:1.4rem}}
+.jm-nopic{min-height:0;background:radial-gradient(120% 140% at 100% 0%,rgba(255,236,190,.9) 0%,rgba(255,236,190,0) 55%),linear-gradient(110deg,#F6EACE 0%,#EBD39C 100%)}
+.jm-nopic::before{display:none}
+.jm-nopic .jm-tx{max-width:none;flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:1.2rem;padding:1.1rem 1.4rem}
+.jm-nopic .jm-tx strong{flex:none}
+.jm-nopic .jm-tx>span:not(.jm-go){flex:1 1 16rem}
+.jm-nopic .jm-go{align-self:center;margin-top:0}
+@media (max-width:640px){.jm-nopic .jm-tx{flex-direction:column;align-items:flex-start;row-gap:.35rem;background:none}.jm-nopic .jm-tx>span:not(.jm-go){flex:none}.jm-nopic .jm-go{align-self:flex-start;margin-top:.3rem}}
 @media (prefers-reduced-motion:reduce){.jm-today{transition:none}}
 .jm-end{}
