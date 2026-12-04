@@ -139,6 +139,29 @@
 
 <script src="../site.js"></script>
 <script>(function(){
+/* Friday prayer rehearsal (owner 4 Dec 2026): one step on the screen at a time */
+var s=document.getElementById("nz-jumuah"),d=document.getElementById("jmReh");if(!s||!d)return;
+var L=[].slice.call(s.querySelectorAll(".nz-jstep")),i=0,U=JSON.parse(d.dataset.ui),
+ ph=d.querySelector(".jr-ph"),ct=d.querySelector(".jr-ct"),bar=d.querySelector(".jr-bar i"),body=d.querySelector(".jr-body"),
+ pv=d.querySelector(".jr-prev"),nx=d.querySelector(".jr-next");
+function show(k){i=k;if(i>=L.length){ph.textContent="";ct.textContent="";bar.style.width="100%";
+  body.innerHTML='<p class="jr-done">'+U.done+'</p><button type="button" class="jr-again">'+U.again+'</button>';
+  body.querySelector(".jr-again").onclick=function(){show(0);};nx.textContent=U.close;pv.disabled=false;return;}
+ var li=L[i];ph.textContent=li.dataset.ph;ct.textContent=U.step.replace("{n}",i+1).replace("{t}",L.length);
+ bar.style.width=((i+1)/L.length*100)+"%";body.innerHTML="";var c=li.cloneNode(true);c.removeAttribute("id");
+ [].forEach.call(c.querySelectorAll("[id]"),function(x){x.removeAttribute("id");});
+ var w=document.createElement("div");w.className="jr-step";w.innerHTML=c.innerHTML;body.appendChild(w);
+ pv.disabled=i===0;nx.textContent=U.next;body.scrollTop=0;nx.focus();}
+function open(){show(0);if(d.showModal)d.showModal();else d.setAttribute("open","");}
+function close(){if(d.close)d.close();else d.removeAttribute("open");}
+s.querySelector(".nz-jreh").addEventListener("click",open);
+pv.onclick=function(){if(i>0)show(i>=L.length?L.length-1:i-1);};
+nx.onclick=function(){if(i>=L.length)close();else show(i+1);};
+d.querySelector(".jr-x").onclick=close;
+d.addEventListener("click",function(e){if(e.target===d)close();var a=e.target.closest&&e.target.closest("a[href^='#']");if(a)close();});
+d.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){nx.click();e.preventDefault();}else if(e.key==="ArrowLeft"){pv.click();e.preventDefault();}});
+})();</script>
+<script>(function(){
 /* contents as blocks (owner 27 Nov): one part at a time */
 var g=document.getElementById("nzParts");if(!g)return;var W=g.closest(".wrap"),bs=g.querySelectorAll("[data-part]"),allB=document.getElementById("nzPartsAll");
 var T=document.getElementById("nz-times"),C=document.getElementById("nz-calc");
@@ -162,29 +185,6 @@ document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.targe
  var id=decodeURIComponent(a.getAttribute("href").slice(1));var el=document.getElementById(id);if(!el)return;var k=partOf(el);if(k&&g.dataset.on!==k){show(k);}},true);
 window.addEventListener("hashchange",function(){open(location.hash.slice(1),true);});
 var h=location.hash.slice(1);if(!(h&&open(h,false)))show(KS[0]);else if(h)setTimeout(function(){var el=document.getElementById(h);if(el)el.scrollIntoView();},50);
-})();</script>
-<script>(function(){
-/* Friday prayer rehearsal (owner 4 Dec 2026): one step on the screen at a time */
-var s=document.getElementById("nz-jumuah"),d=document.getElementById("jmReh");if(!s||!d)return;
-var L=[].slice.call(s.querySelectorAll(".nz-jstep")),i=0,U=JSON.parse(d.dataset.ui),
- ph=d.querySelector(".jr-ph"),ct=d.querySelector(".jr-ct"),bar=d.querySelector(".jr-bar i"),body=d.querySelector(".jr-body"),
- pv=d.querySelector(".jr-prev"),nx=d.querySelector(".jr-next");
-function show(k){i=k;if(i>=L.length){ph.textContent="";ct.textContent="";bar.style.width="100%";
-  body.innerHTML='<p class="jr-done">'+U.done+'</p><button type="button" class="jr-again">'+U.again+'</button>';
-  body.querySelector(".jr-again").onclick=function(){show(0);};nx.textContent=U.close;pv.disabled=false;return;}
- var li=L[i];ph.textContent=li.dataset.ph;ct.textContent=U.step.replace("{n}",i+1).replace("{t}",L.length);
- bar.style.width=((i+1)/L.length*100)+"%";body.innerHTML="";var c=li.cloneNode(true);c.removeAttribute("id");
- [].forEach.call(c.querySelectorAll("[id]"),function(x){x.removeAttribute("id");});
- var w=document.createElement("div");w.className="jr-step";w.innerHTML=c.innerHTML;body.appendChild(w);
- pv.disabled=i===0;nx.textContent=U.next;body.scrollTop=0;nx.focus();}
-function open(){show(0);if(d.showModal)d.showModal();else d.setAttribute("open","");}
-function close(){if(d.close)d.close();else d.removeAttribute("open");}
-s.querySelector(".nz-jreh").addEventListener("click",open);
-pv.onclick=function(){if(i>0)show(i>=L.length?L.length-1:i-1);};
-nx.onclick=function(){if(i>=L.length)close();else show(i+1);};
-d.querySelector(".jr-x").onclick=close;
-d.addEventListener("click",function(e){if(e.target===d)close();var a=e.target.closest&&e.target.closest("a[href^='#']");if(a)close();});
-d.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){nx.click();e.preventDefault();}else if(e.key==="ArrowLeft"){pv.click();e.preventDefault();}});
 })();</script>
 <script src="../offline.js"></script>
 </body>
