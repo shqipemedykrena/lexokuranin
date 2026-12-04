@@ -2254,6 +2254,13 @@ html.qb-open{overflow:hidden}
 .nz-jgh ol{margin:0;padding-left:1.2rem;display:grid;gap:.3rem;line-height:1.5;font-size:.95rem}
 .nz-jsteps .nz-jgh ol li{display:list-item;padding:0;border:0;grid-template-columns:none}
 .nz-jgh ol li::marker{color:var(--accent-deep);font-weight:700}
+.nz-jsteps li:has(.nz-wpic){grid-template-columns:1.6rem 5.75rem 1fr;gap:.85rem}
+.nz-wpic{width:5.75rem;height:5.75rem;padding:0;border:0;border-radius:.8rem;overflow:hidden;background:var(--paper-lift);box-shadow:0 3px 10px rgba(60,40,10,.18)}
+.nz-wpic img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:560px){.nz-jsteps li:has(.nz-wpic){grid-template-columns:1.3rem 4.25rem 1fr;gap:.6rem}.nz-wpic{width:4.25rem;height:4.25rem;border-radius:.6rem}}
+.jr-step:has(.nz-wpic){grid-template-columns:1fr}
+.jr-step .nz-wi.nz-wpic{width:100%;height:auto;aspect-ratio:16/10;border-radius:.8rem;max-height:38vh}
+.jr-step .nz-wpic img{object-position:50% 45%}
 .jm-reh{width:min(40rem,calc(100% - 1.5rem));max-height:calc(100dvh - 2rem);padding:0;border:1px solid var(--line);border-radius:1rem;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .jm-reh[open]{display:flex;flex-direction:column}
 .jm-reh::backdrop{background:rgba(10,14,30,.6)}
