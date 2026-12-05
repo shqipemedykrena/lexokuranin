@@ -162,7 +162,7 @@
        (motes in a sunbeam). C.st = [{f:[x,y] focus, m:[s0,s1] scale from/to, fx:'flicker'|'dust', at:[x,y]}] */
     function stills() {
       box.classList.add('cn-stills');
-      var S = C.st || [], base = C.stbase || '', layers = [], fxs = [], nts = [];
+      var S = C.st || [], base = C.stbase || '', layers = [], fxs = [], nts = [], vids = [];
       S.forEach(function (s, i) {
         var d = el('div', 'cn-st', null, stage), im = el('img', null, null, d);
         im.alt = ''; im.decoding = 'async'; im.setAttribute('aria-hidden', 'true');
@@ -174,6 +174,14 @@
         if (s.fx === 'flicker') { fx = el('div', 'cn-fx-flicker', null, d); var a = s.at || f; fx.style.left = (a[0] * 100) + '%'; fx.style.top = (a[1] * 100) + '%'; }
         if (s.fx === 'rings' || s.fx === 'glow') { fx = el('div', 'cn-fx-' + s.fx, null, d); var a2 = s.at || f; fx.style.left = (a2[0] * 100) + '%'; fx.style.top = (a2[1] * 100) + '%'; if (s.fx === 'rings') for (var q2 = 0; q2 < 3; q2++) el('i', null, null, fx).style.animationDelay = (q2 * 0.9) + 's'; }
         if (s.fx === 'dust') { fx = el('canvas', 'cn-fx-dust', null, d); fx.width = 480; fx.height = 270; fx.motes = []; for (var q = 0; q < 70; q++) fx.motes.push([Math.random(), Math.random(), 0.4 + Math.random() * 1.4, Math.random() * 6.3]); }
+        /* a real film clip for this chapter (Unreal Engine render): plays from the start when the chapter opens */
+        var vd = null;
+        if (s.v && C.vbase) {
+          vd = el('video', 'cn-stv', null, d); vd.muted = true; vd.playsInline = true; vd.setAttribute('playsinline', ''); vd.preload = i ? 'none' : 'metadata';
+          vd.poster = im.src; vd.setAttribute('aria-hidden', 'true'); vd.src = C.vbase + s.v + '.mp4';
+          vd.addEventListener('playing', function () { d.classList.add('cn-stv-on'); });
+        }
+        vids.push(vd);
         layers.push(d); fxs.push(fx);
         /* notes pinned on the picture: [x, y, text] in frame fractions */
         nts.push((s.n || []).map(function (m) {
@@ -183,13 +191,19 @@
       });
       var on = -1, ph = 0;
       function pose(k, p) {
-        var s = S[k] || {}, m = s.m || [1, 1.05], e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        var s = S[k] || {}, m = s.v ? [1, 1] : (s.m || [1, 1.05]), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         if (RM) e = 0.5;
         layers[k].style.transform = 'scale(' + (m[0] + (m[1] - m[0]) * e).toFixed(4) + ')';
       }
       return {
+        video: { /* the cinema's play/pause reaches the clip of the open chapter */
+          play: function () { var v = vids[on]; if (!v) return null; if (v.preload === 'none') v.preload = 'auto'; return v.play(); },
+          pause: function () { vids.forEach(function (v) { if (v) v.pause(); }); }
+        },
         chapter: function (k, instant) {
           if (!layers[k]) return;
+          vids.forEach(function (v, j) { if (!v) return; v.pause(); if (j === k) { try { v.currentTime = 0; } catch (e) {} } });
+          var nx = vids[k + 1]; if (nx && nx.preload === 'none') nx.preload = 'auto';   /* fetch the next clip early */
           layers.forEach(function (d, j) { d.classList.toggle('cn-st-on', j === k); d.classList.toggle('cn-st-cut', !!instant || RM); });
           nts.forEach(function (L, j) { L.forEach(function (e) { e.classList.toggle('cn-show', j === k); }); });
           on = k; pose(k, 0);
